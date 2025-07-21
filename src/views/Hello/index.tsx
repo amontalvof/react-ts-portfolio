@@ -39,7 +39,7 @@ const Hello = () => {
                             well-designed and efficient code using current best
                             practices. Fast learner, hard worker, and team
                             player proficient in various languages such as
-                            JavaScript, TypeScript, and Java.
+                            JavaScript, TypeScript, Python and Java.
                         </StyledSectionText>
                     </LeftSection>
                 </Element>
