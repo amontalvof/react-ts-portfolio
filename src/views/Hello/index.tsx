@@ -35,11 +35,13 @@ const Hello = () => {
                             <TypedName />
                         </StyledSectionTitle>
                         <StyledSectionText>
-                            I am a Full-Stack Developer skilled at writing
-                            well-designed and efficient code using current best
-                            practices. Fast learner, hard worker, and team
-                            player proficient in various languages such as
-                            JavaScript, TypeScript, Python and Java.
+                            Full-Stack Developer and Team Lead with 9+ years of
+                            experience building scalable web applications with
+                            TypeScript, React, Node.js, and GraphQL, and
+                            serverless backends on AWS (Lambda, AppSync,
+                            DynamoDB, SQS, Cognito). Proficient in JavaScript
+                            and TypeScript, with a focus on clean, maintainable
+                            code.
                         </StyledSectionText>
                     </LeftSection>
                 </Element>
