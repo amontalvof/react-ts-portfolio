@@ -1,6 +1,8 @@
 import styled from 'styled-components';
 import {
     BLACK_RGBA,
+    LIGHT_BLUE,
+    LIGHT_BLUE_TRANSPARENT,
     WHITE,
     WHITE_RGBA,
     WHITE_TRANSPARENT,
@@ -80,18 +82,47 @@ interface IStyledAnchorProps {
     isActive: boolean;
 }
 
+// `&&` raises specificity above StyledNav's `a { color }` rule.
 export const StyledAnchor = styled.a.withConfig({
     shouldForwardProp,
 })<IStyledAnchorProps>`
-    transition-delay: ${(props) => {
-        return `calc(0.05s * ${props.index}) !important`;
-    }};
-    border-bottom: ${(props) =>
-        props.isActive ? `2px solid ${WHITE}` : 'none'};
-    &:hover {
-        text-shadow: 0 0 0.5rem ${WHITE_TRANSPARENT};
+    && {
+        position: relative;
+        color: ${(props) => (props.isActive ? WHITE : WHITE_RGBA)};
+        text-shadow: ${(props) =>
+            props.isActive ? `0 0 0.75rem ${LIGHT_BLUE_TRANSPARENT}` : 'none'};
     }
+    &&:hover {
+        color: ${WHITE};
+        text-shadow: 0 0 0.5rem
+            ${(props) =>
+                props.isActive ? LIGHT_BLUE_TRANSPARENT : WHITE_TRANSPARENT};
+    }
+
+    /* Underline that grows from the center when the link becomes active. */
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 3px;
+        border-radius: 3px;
+        background-color: ${LIGHT_BLUE};
+        transform: scaleX(${(props) => (props.isActive ? 1 : 0)});
+        transition: transform 0.3s ease;
+    }
+
     @media (max-width: 768px) {
-        border-bottom: none;
+        /* Staggers the links as the mobile menu opens. */
+        transition-delay: ${(props) => `calc(0.05s * ${props.index}) !important`};
+
+        && {
+            color: ${(props) => (props.isActive ? LIGHT_BLUE : WHITE_RGBA)};
+            text-shadow: none;
+        }
+        &::after {
+            display: none;
+        }
     }
 `;
